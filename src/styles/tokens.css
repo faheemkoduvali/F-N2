@@ -1,0 +1,54 @@
+:root {
+  /* Core Palette — harmonized with Faheem & Nihala ivory/brown/gold cards */
+  --ivory: #fdfbf5;
+  --ivory-soft: #f9f5ec;
+  --alabaster: #f4eee2;
+  --parchment: #ece3d4;
+  --linen-stage: #e3d9c9;
+  --linen-deep: #d5c7b2;
+
+  /* Strictly Brown Inks for Arabic, Bismillah & Typography */
+  --ink-qr: #4a3326;
+  --ink-espresso: #5b4132;
+  --ink-primary: #6b5040;
+  --ink-secondary: #5e4a3d;
+  --ink-muted: #6e5d52;
+  --ink-whisper: #8e7c6f;
+
+  /* Soft Antique Gold — borders, arches, hairlines (NOT Arabic text) */
+  --gold-deep: #9c7b45;
+  --gold-main: #b89660;
+  --gold-soft: #c9aa73;
+  --gold-pale: #dfc9a0;
+  --gold-mist: rgba(184, 150, 96, 0.22);
+
+  /* Wax Seal — warm bronze-espresso kraft harmony */
+  --wax-highlight: #9f7559;
+  --wax-mid: #7a543e;
+  --wax-deep: #4c3123;
+
+  /* Typography — Modern Editorial Quiet Luxury */
+  --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --font-script: 'Allura', 'Snell Roundhand', Georgia, cursive;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-arabic: 'Amiri', 'Traditional Arabic', serif;
+
+  /* Elevation */
+  --shadow-paper:
+    0 24px 70px rgba(74, 51, 38, 0.09),
+    0 6px 20px rgba(74, 51, 38, 0.05),
+    0 1px 0 rgba(255, 255, 255, 0.9) inset;
+  --shadow-card:
+    0 18px 50px rgba(74, 51, 38, 0.08),
+    0 2px 10px rgba(74, 51, 38, 0.04);
+  --shadow-button: 0 8px 22px rgba(74, 51, 38, 0.14);
+
+  /* Timing */
+  --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-paper: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Layout */
+  --container-max: 1080px;
+  --radius-card: 18px;
+  --radius-pill: 999px;
+}
