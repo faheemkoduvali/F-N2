@@ -50,6 +50,17 @@ export const Footer: React.FC<FooterProps> = ({
       </button>
     </div>
 
-    <p className="footer-note">With love, warmth, and your precious duas</p>
+    <p className="footer-note">Your presence and duas mean the world to us.</p>
+    <p
+      style={{
+        margin: '0.5rem 0 0',
+        fontFamily: 'var(--font-sans)',
+        fontSize: '0.68rem',
+        letterSpacing: '0.28em',
+        color: 'var(--ink-whisper)',
+      }}
+    >
+      07 · 01 · 2027
+    </p>
   </footer>
 );

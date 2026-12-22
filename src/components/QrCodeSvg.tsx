@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import QRCode from 'qrcode';
 
 interface QrCodeSvgProps {
   value: string;
@@ -9,8 +8,8 @@ interface QrCodeSvgProps {
 }
 
 /**
- * Generates an exact vector SVG QR code locally with zero background,
- * rendered in #4a3326 espresso brown to match the wedding cards.
+ * Dynamically imports qrcode only when rendered so the initial
+ * envelope screen loads as fast as possible.
  */
 export const QrCodeSvg: React.FC<QrCodeSvgProps> = ({
   value,
@@ -22,15 +21,18 @@ export const QrCodeSvg: React.FC<QrCodeSvgProps> = ({
 
   useEffect(() => {
     let active = true;
-    QRCode.toString(value, {
-      type: 'svg',
-      margin: 0,
-      errorCorrectionLevel: 'M',
-      color: {
-        dark: color,
-        light: '#00000000',
-      },
-    })
+    import('qrcode')
+      .then((mod) =>
+        mod.default.toString(value, {
+          type: 'svg',
+          margin: 0,
+          errorCorrectionLevel: 'M',
+          color: {
+            dark: color,
+            light: '#00000000',
+          },
+        })
+      )
       .then((markup) => {
         if (active) setSvgMarkup(markup);
       })

@@ -17,18 +17,46 @@ export const DuaSection: React.FC = () => (
       <CornerFiligree className="dua-corner dua-corner--bl" />
       <CornerFiligree className="dua-corner dua-corner--br" />
 
-      <p className="eyebrow">A prayer for the couple</p>
+      {/* Subtle Islamic 8-point geometric star watermark */}
+      <svg className="dua-star-watermark" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+        <rect x="24" y="24" width="72" height="72" stroke="#b89660" strokeWidth="0.8" />
+        <rect
+          x="24"
+          y="24"
+          width="72"
+          height="72"
+          transform="rotate(45 60 60)"
+          stroke="#b89660"
+          strokeWidth="0.8"
+        />
+        <circle cx="60" cy="60" r="18" stroke="#b89660" strokeWidth="0.6" />
+      </svg>
+
+      <p className="eyebrow" style={{ position: 'relative', zIndex: 1 }}>
+        A prayer for the couple
+      </p>
 
       {/* Strictly espresso brown Arabic dua */}
-      <p className="arabic-text dua-arabic">{SACRED_TEXT.duaArabic}</p>
+      <p
+        className="arabic-text dua-arabic"
+        lang="ar"
+        dir="rtl"
+        style={{ position: 'relative', zIndex: 1 }}
+      >
+        {SACRED_TEXT.duaArabic}
+      </p>
 
-      <p className="dua-transliteration">{SACRED_TEXT.duaTransliteration}</p>
+      <p className="dua-transliteration" style={{ position: 'relative', zIndex: 1 }}>
+        {SACRED_TEXT.duaTransliteration}
+      </p>
 
-      <div style={{ margin: '1.25rem auto' }}>
+      <div style={{ margin: '1.25rem auto', position: 'relative', zIndex: 1 }}>
         <OrnamentalDivider width={144} />
       </div>
 
-      <p className="dua-meaning">“{SACRED_TEXT.duaMeaning}”</p>
+      <p className="dua-meaning" style={{ position: 'relative', zIndex: 1 }}>
+        “{SACRED_TEXT.duaMeaning}”
+      </p>
     </motion.div>
   </section>
 );

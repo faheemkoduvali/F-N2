@@ -32,8 +32,10 @@ export const ArchHero: React.FC<ArchHeroProps> = ({
     <section ref={sectionRef} className="hero-section" id="top" aria-label="Invitation">
       {/* Subtle botanical watercolor corners blended cleanly onto #fdfbf5 */}
       <motion.img
-        src="/images/jasmine-corner.png"
+        src="/images/jasmine-corner.webp"
         alt=""
+        loading="lazy"
+        decoding="async"
         className="botanical-corner botanical-corner--top-right"
         style={{ y: topFloralY }}
         initial={{ opacity: 0 }}
@@ -42,8 +44,10 @@ export const ArchHero: React.FC<ArchHeroProps> = ({
         aria-hidden="true"
       />
       <motion.img
-        src="/images/orchid-corner.png"
+        src="/images/orchid-corner.webp"
         alt=""
+        loading="lazy"
+        decoding="async"
         className="botanical-corner botanical-corner--bottom-left"
         style={{ y: bottomFloralY }}
         initial={{ opacity: 0 }}
@@ -67,9 +71,10 @@ export const ArchHero: React.FC<ArchHeroProps> = ({
           fill="none"
           aria-hidden="true"
         >
-          {/* Outer delicate arch */}
+          {/* Outer Andalusian horseshoe arch */}
           <motion.path
-            d="M 14 742 L 14 316 C 14 148 158 78 300 18 C 442 78 586 148 586 316 L 586 742 Z"
+            d="M 48 742 L 48 418 C 4 334 6 206 94 128 C 154 75 232 48 300 18 C 368 48 446 75 506 128 C 594 206 596 334 552 418 L 552 742 Z"
+            fill="rgba(253, 251, 245, 0.86)"
             stroke="#b89660"
             strokeWidth="1.35"
             vectorEffect="non-scaling-stroke"
@@ -87,9 +92,9 @@ export const ArchHero: React.FC<ArchHeroProps> = ({
               ease: EASE_SILK,
             }}
           />
-          {/* Inner hairline arch */}
+          {/* Inner hairline horseshoe arch */}
           <motion.path
-            d="M 26 730 L 26 320 C 26 164 166 96 300 36 C 434 96 574 164 574 320 L 574 730 Z"
+            d="M 62 728 L 62 422 C 22 340 24 218 106 144 C 162 94 236 68 300 38 C 364 68 438 94 494 144 C 576 218 578 340 538 422 L 538 728 Z"
             stroke="#c9aa73"
             strokeWidth="0.85"
             vectorEffect="non-scaling-stroke"
@@ -128,6 +133,8 @@ export const ArchHero: React.FC<ArchHeroProps> = ({
         {/* Arabic Bismillah — strictly espresso brown */}
         <motion.p
           className="arabic-text hero-bismillah"
+          lang="ar"
+          dir="rtl"
           variants={{
             hidden: { opacity: 0, y: 12 },
             visible: { opacity: 1, y: 0 },

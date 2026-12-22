@@ -57,7 +57,7 @@ export const PetalCanvas: React.FC<PetalCanvasProps> = ({ active }) => {
 
     resize();
 
-    const count = width < 640 ? 15 : 24;
+    const count = width < 640 ? 12 : 18;
     const petals: Petal[] = Array.from({ length: count }, (_, idx) => ({
       x: Math.random() * width,
       y: Math.random() * height - (idx < 6 ? height * 0.25 : 0),
@@ -87,11 +87,6 @@ export const PetalCanvas: React.FC<PetalCanvasProps> = ({ active }) => {
       ctx.bezierCurveTo(-s * 0.72, s * 0.72, -s * 0.85, -s * 0.5, 0, -s);
       ctx.fillStyle = p.tint;
       ctx.fill();
-
-      // Whisper-thin warm gold-taupe vein shadow
-      ctx.strokeStyle = 'rgba(184, 150, 96, 0.22)';
-      ctx.lineWidth = 0.6;
-      ctx.stroke();
       ctx.restore();
     };
 

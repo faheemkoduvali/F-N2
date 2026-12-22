@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { Suspense, lazy, useCallback, useEffect, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import { ExternalLink, X } from 'lucide-react';
 import { SHARE_META, WeddingEventConfig } from './config/wedding';
@@ -9,11 +9,15 @@ import { CountdownSection } from './components/CountdownSection';
 import { DuaSection } from './components/DuaSection';
 import { EventSection } from './components/EventSection';
 import { Footer } from './components/Footer';
-import { KeepsakeCardModal } from './components/KeepsakeCardModal';
 import { PetalCanvas } from './components/PetalCanvas';
 import { QrCodeSvg } from './components/QrCodeSvg';
+import { QuranVerseSection } from './components/QuranVerseSection';
 import { VenueMapSection } from './components/VenueMapSection';
 import { WaxSealEnvelope } from './components/WaxSealEnvelope';
+
+const KeepsakeCardModal = lazy(() =>
+  import('./components/KeepsakeCardModal').then((m) => ({ default: m.KeepsakeCardModal }))
+);
 
 function usePrefersReducedMotion(): boolean {
   const [reduced, setReduced] = useState(false);
@@ -129,6 +133,7 @@ export const App: React.FC = () => {
           reducedMotion={reducedMotion}
         />
         <CountdownSection />
+        <QuranVerseSection />
         <EventSection
           familyMode={familyMode}
           onInspectQr={setQrEvent}
@@ -218,12 +223,14 @@ export const App: React.FC = () => {
         )}
       </AnimatePresence>
 
-      {/* Printable Keepsake Digital Card Modal */}
-      <KeepsakeCardModal
-        open={keepsakeOpen}
-        familyMode={familyMode}
-        onClose={() => setKeepsakeOpen(false)}
-      />
+      {/* Printable Keepsake Digital Card Modal (lazy-loaded on click) */}
+      <Suspense fallback={null}>
+        <KeepsakeCardModal
+          open={keepsakeOpen}
+          familyMode={familyMode}
+          onClose={() => setKeepsakeOpen(false)}
+        />
+      </Suspense>
 
       {/* Toast Notification */}
       <AnimatePresence>

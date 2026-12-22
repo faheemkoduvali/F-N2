@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Check, Copy, ExternalLink, MapPin } from 'lucide-react';
 import { EVENTS } from '../config/wedding';
@@ -15,8 +15,31 @@ export const VenueMapSection: React.FC<VenueMapSectionProps> = ({
 }) => {
   const [selected, setSelected] = useState<'nikah' | 'reception'>('nikah');
   const [copied, setCopied] = useState(false);
+  const [shouldLoadMap, setShouldLoadMap] = useState(false);
+  const sectionRef = useRef<HTMLElement | null>(null);
 
   const activeEvent = familyMode && selected === 'reception' ? EVENTS.reception : EVENTS.nikah;
+
+  // Defer Google Maps iframe download until guest scrolls near #venue
+  useEffect(() => {
+    if (shouldLoadMap) return;
+    const node = sectionRef.current;
+    if (!node || typeof IntersectionObserver === 'undefined') {
+      setShouldLoadMap(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setShouldLoadMap(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '420px 0px' }
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [shouldLoadMap]);
 
   const handleCopyAddress = async () => {
     const text =
@@ -34,7 +57,12 @@ export const VenueMapSection: React.FC<VenueMapSectionProps> = ({
   };
 
   return (
-    <section className="venue-section" id="venue" aria-label="Venue location and map">
+    <section
+      ref={sectionRef}
+      className="venue-section"
+      id="venue"
+      aria-label="Venue location and map"
+    >
       <motion.div
         className="venue-inner"
         initial={{ opacity: 0, y: 22 }}
@@ -89,14 +117,16 @@ export const VenueMapSection: React.FC<VenueMapSectionProps> = ({
                 <MapPin size={24} strokeWidth={1.4} color="#9c7b45" />
                 <span>{activeEvent.venue}</span>
               </div>
-              <iframe
-                title="Map showing Zawaj Capitol, Kallekkad, Palakkad"
-                src={activeEvent.embedMapUrl}
-                className="map-iframe"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                allowFullScreen
-              />
+              {shouldLoadMap && (
+                <iframe
+                  title="Map showing Zawaj Capitol, Kallekkad, Palakkad"
+                  src={activeEvent.embedMapUrl}
+                  className="map-iframe"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  allowFullScreen
+                />
+              )}
             </div>
           ) : (
             <div className="home-pin-card">

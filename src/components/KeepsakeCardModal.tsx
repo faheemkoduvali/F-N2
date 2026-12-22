@@ -63,13 +63,15 @@ export const KeepsakeCardModal: React.FC<KeepsakeCardModalProps> = ({
             </button>
 
             <div className="keepsake-card">
-              <img src="/images/jasmine-corner.png" alt="" className="keepsake-corner-tl" aria-hidden="true" />
-              <img src="/images/orchid-corner.png" alt="" className="keepsake-corner-bl" aria-hidden="true" />
+              <img src="/images/jasmine-corner.webp" alt="" loading="lazy" className="keepsake-corner-tl" aria-hidden="true" />
+              <img src="/images/orchid-corner.webp" alt="" loading="lazy" className="keepsake-corner-bl" aria-hidden="true" />
 
               <div className="keepsake-inner">
                 <div>
                   <p
                     className="arabic-text"
+                    lang="ar"
+                    dir="rtl"
                     style={{ margin: '0.2rem 0 0.7rem', fontSize: 'clamp(1.35rem, 4.2vw, 1.85rem)', lineHeight: 1.5 }}
                   >
                     {SACRED_TEXT.bismillahArabic}
@@ -172,6 +174,8 @@ export const KeepsakeCardModal: React.FC<KeepsakeCardModalProps> = ({
                 <div>
                   <p
                     className="arabic-text"
+                    lang="ar"
+                    dir="rtl"
                     style={{
                       margin: '0 0 0.25rem',
                       fontSize: 'clamp(0.96rem, 2.9vw, 1.24rem)',

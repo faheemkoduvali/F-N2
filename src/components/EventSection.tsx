@@ -84,9 +84,7 @@ const EventCard: React.FC<EventCardProps> = ({
         <p className="event-date">{event.dateDisplay}</p>
         <p className="event-venue">{event.venue}</p>
         {event.isTentative && (
-          <p className="event-tentative-note">
-            Kindly arrive at your convenience · Close family gathering
-          </p>
+          <p className="event-tentative-note">We would love to host you</p>
         )}
       </div>
 
@@ -204,20 +202,53 @@ export const EventSection: React.FC<EventSectionProps> = ({
         </h2>
       </motion.div>
 
-      <div className={`events-grid ${familyMode ? 'events-grid--double' : ''}`}>
-        {list.map((event, index) => (
-          <EventCard
-            key={event.id}
-            event={event}
-            watermarkSrc={
-              event.id === 'nikah' ? '/images/orchid-corner.png' : '/images/jasmine-corner.png'
-            }
-            onInspectQr={onInspectQr}
-            onToast={onToast}
-            index={index}
-          />
-        ))}
-      </div>
+        <div className={`events-grid ${familyMode ? 'events-grid--double' : ''}`}>
+          {list.map((event, index) => (
+            <EventCard
+              key={event.id}
+              event={event}
+              watermarkSrc={
+                event.id === 'nikah' ? '/images/orchid-corner.webp' : '/images/jasmine-corner.webp'
+              }
+              onInspectQr={onInspectQr}
+              onToast={onToast}
+              index={index}
+            />
+          ))}
+        </div>
+
+        {/* Minimalist event programme strip */}
+        <motion.div
+          className="programme-strip"
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+          aria-label="Event programme"
+        >
+          <p className="eyebrow" style={{ marginBottom: '1rem' }}>
+            Programme
+          </p>
+          <div className="programme-list">
+            <div className="programme-row">
+              <span className="programme-time">11:30 AM</span>
+              <span className="programme-dot" aria-hidden="true" />
+              <span className="programme-label">Nikah Ceremony · Zawaj Capitol</span>
+            </div>
+            <div className="programme-row">
+              <span className="programme-time">12:30 PM</span>
+              <span className="programme-dot" aria-hidden="true" />
+              <span className="programme-label">Duas &amp; Blessings</span>
+            </div>
+            {familyMode && (
+              <div className="programme-row">
+                <span className="programme-time">Sat · 12 PM</span>
+                <span className="programme-dot" aria-hidden="true" />
+                <span className="programme-label">Home Reception · At our home</span>
+              </div>
+            )}
+          </div>
+        </motion.div>
     </section>
   );
 };

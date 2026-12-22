@@ -41,6 +41,9 @@ export const SACRED_TEXT = {
     "Barakallahu lakuma wa baraka alaikuma wa jama'a bainakuma fi khair",
   duaMeaning:
     'May Allah bless you both, shower His blessings upon you, and join you together in goodness.',
+  quranVerse:
+    'And among His signs is that He created for you spouses from among yourselves that you may find tranquility in them, and He placed between you affection and mercy.',
+  quranReference: 'Surah Ar-Rum · 30:21',
 } as const;
 
 /**
