@@ -137,14 +137,14 @@ button:focus-visible {
   color: var(--ink-whisper);
 }
 
-/* Falling petals canvas */
+/* Falling petals canvas — floats gracefully over both envelope and invitation */
 .petal-canvas {
   position: fixed;
   inset: 0;
   width: 100%;
   height: 100%;
   pointer-events: none;
-  z-index: 5;
+  z-index: 85;
 }
 
 /* Main invitation container */

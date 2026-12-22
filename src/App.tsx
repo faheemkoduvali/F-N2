@@ -103,7 +103,7 @@ export const App: React.FC = () => {
   return (
     <MotionConfig reducedMotion="user">
       <div className="paper-grain" aria-hidden="true" />
-      <PetalCanvas active={envelopeOpen && petalsOn && !reducedMotion} />
+      <PetalCanvas active={petalsOn && !reducedMotion} />
 
       <AmbientBar
         visible={envelopeOpen}
